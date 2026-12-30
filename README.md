@@ -9,11 +9,14 @@ This repo is my learning playground for Nervos CKB: notes, a small TypeScript sc
     │   ├── 01-cell-model.md
     │   ├── 02-scripts.md
     │   ├── 03-ckb-vm-and-js-scripts.md
-    │   └── 04-devnet-and-resources.md
+    │   ├── 04-devnet-and-resources.md
+    │   └── 05-exact-16-bytes.md
     ├── hello-world/
     │   ├── contracts/hello-world/src/index.ts
+    │   ├── contracts/exact-16-bytes/src/index.ts
     │   ├── tests/hello-world.mock.test.ts
     │   ├── tests/hello-world.devnet.test.ts
+    │   ├── tests/exact-16-bytes.mock.test.ts
     │   └── scripts/ (build, deploy, add-contract)
     └── tools/
         ├── ckb_rpc.py
@@ -25,6 +28,7 @@ This repo is my learning playground for Nervos CKB: notes, a small TypeScript sc
 - [02-scripts.md](notes/02-scripts.md) - lock vs type scripts, hash_type, script groups, address = lock script.
 - [03-ckb-vm-and-js-scripts.md](notes/03-ckb-vm-and-js-scripts.md) - CKB-VM (RISC-V), ckb-js-vm, how the hello-world contract is built/tested.
 - [04-devnet-and-resources.md](notes/04-devnet-and-resources.md) - OffCKB devnet, testnet RPC + faucet, ecosystem map, links.
+- [05-exact-16-bytes.md](notes/05-exact-16-bytes.md) - a type script that accepts only 16-byte cell data, and how script groups work in practice.
 
 ## Quick start
 
@@ -52,14 +56,14 @@ Run tests:
 
     python -m unittest discover -s tools
 
-### hello-world Script (TypeScript)
+### Scripts (TypeScript)
 
 Needs Node.js 20+, pnpm, and OffCKB 0.5.1. Tested on Windows.
 
     cd hello-world
     pnpm install
-    pnpm run build          # dist/hello-world.bc
-    pnpm exec jest tests/hello-world.mock.test.ts
+    pnpm run build          # dist/hello-world.bc, dist/exact-16-bytes.bc
+    pnpm exec jest mock     # mock tests, no node needed
     # devnet test:
     offckb node             # another terminal
     pnpm run deploy
@@ -76,7 +80,8 @@ Needs Node.js 20+, pnpm, and OffCKB 0.5.1. Tested on Windows.
 ## Status / next steps
 
 - Learning Nervos CKB, applying to the CKBuilders program.
-- Next exercises: accept only outputs with exactly 16 bytes of data, then a counter type script (output data = input data + 1).
+- Done: a type script that accepts only outputs with exactly 16 bytes of data.
+- Next exercise: a counter type script (output data = input data + 1).
 - After that: a small developer tool for CKB.
 
 ## License

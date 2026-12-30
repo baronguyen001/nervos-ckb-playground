@@ -55,5 +55,5 @@ Build pipeline (`pnpm run build`): TypeScript → esbuild bundle (`dist/hello-wo
 ## Next exercises
 
 1. Make `main()` return `1` and read the failure message.
-2. Accept only if every output's data is exactly 16 bytes.
+2. Accept only if every output's data is exactly 16 bytes. Done: [05-exact-16-bytes.md](05-exact-16-bytes.md).
 3. A counter type script: output data must equal input data + 1.
